@@ -77,7 +77,7 @@ sequence: [andon, genchi-genbutsu, jidoka, poka-yoke, shukka, hansei, kaizen]
 Use when moving data, schemas, or infrastructure from one state to another. The
 router front-loads `nemawashi` and `genchi-genbutsu` and expands `poka-yoke`
 into staged cutover and verification. Stop if no rollback path is identified
-before CHANGE.
+before CHANGE, and stop for the user's approval before touching real data.
 
 ```yaml
 schema: monozukuri/v1
@@ -90,8 +90,9 @@ sequence: [nemawashi, genchi-genbutsu, kanso, poka-yoke, kata, kodawari, andon, 
 
 Use when packaging and shipping already-built work. `genchi-genbutsu` confirms
 what is actually going out, `poka-yoke` and `andon` guard the rollout, and
-`shukka` runs the release itself. Stop if the build under release does not match
-verified source.
+`shukka` prepares the release and stops; nothing is published or deployed until
+the user approves that action and target. Stop if the build under release does
+not match verified source.
 
 ```yaml
 schema: monozukuri/v1

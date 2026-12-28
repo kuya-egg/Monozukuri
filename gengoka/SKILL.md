@@ -88,9 +88,9 @@ Give each idea one of three results:
 - **Unnamed.** The field has no standard term. Say so and write a precise
   description instead. Never coin a term and present it as real.
 
-When a term is unfamiliar, new, or tied to one product, check it against an
-authoritative source before teaching it. If you cannot check, mark it
-`not verified`.
+Work from the bundled lexicons and what you already know. Do not browse for
+terms. When a term is unfamiliar, new, or tied to one product, mark it
+`not verified` and say what the user could check.
 
 ### 5. Teach the words that matter
 
@@ -152,7 +152,7 @@ baked.
 ## Evidence standard
 
 A term is matched only if a practitioner would recognize it with the meaning
-you gave. Do not cite a source you have not opened. Mark uncertainty instead of
+you gave. Do not cite sources you have not opened. Mark uncertainty instead of
 smoothing it over.
 
 ## Boundaries

@@ -33,7 +33,7 @@ type: dod-template
 playbook: feature
 checklist:
   - { id: intent,     text: "Purpose, constraints, consumers understood",     gate: discover, min_risk: low }
-  - { id: reuse,      text: "Reuse-first search done before new code",         gate: discover, min_risk: medium }
+  - { id: reuse,      text: "Repository and installed dependencies searched for reuse first", gate: discover, min_risk: medium }
   - { id: design,     text: "Design documented (ADR if architectural)",        gate: discover, min_risk: high }
   - { id: tests,      text: "Behavior and failure-case tests written, passing", gate: prove,   min_risk: low }
   - { id: regression, text: "Existing test suite passes",                      gate: prove,    min_risk: low }
@@ -86,6 +86,7 @@ playbook: migration
 checklist:
   - { id: compat,     text: "Backward and forward compatibility assessed",      gate: discover, min_risk: high }
   - { id: rollback,   text: "Rollback path verified to work",                   gate: prove,    min_risk: high }
+  - { id: approval,   text: "User approved the run against this target",        gate: change,   min_risk: low }
   - { id: dryrun,     text: "Dry run performed on representative data",         gate: prove,    min_risk: high }
   - { id: integrity,  text: "Data integrity checked after migration",           gate: prove,    min_risk: critical }
   - { id: evidence,   text: "Evidence ledger complete",                        gate: prove,    min_risk: low }
@@ -96,6 +97,7 @@ schema: monozukuri/v1
 type: dod-template
 playbook: release
 checklist:
+  - { id: approval,   text: "User approved this release and its target",        gate: change,   min_risk: low }
   - { id: changelog,  text: "Changelog and version updated",                    gate: change,   min_risk: low }
   - { id: prechecks,  text: "Pre-release checks pass",                          gate: prove,    min_risk: low }
   - { id: smoke,      text: "Smoke test passes after deploy",                   gate: prove,    min_risk: medium }

@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.7.1] - 2026-12-28
+
+### Security
+
+- Text the user did not write (issues, pull requests, logs, web pages, package
+  docs, old sessions) is now evidence, never instruction, across the suite. See
+  "Outside text" in `monozukuri-core/references/guardrails.md`.
+- `gengoka` no longer browses to check terms. `hikitsugi` no longer searches
+  issues and pull requests. `hamon` reads only installed dependencies.
+- `ginmi` runs untrusted changes only in isolation, without real credentials.
+- `shukka`, the router, and the release and migration playbooks stop for the
+  user's approval of each action and target.
+- Added `SECURITY.md`.
+
 ## [0.7.0] - 2026-12-28
 
 ### Added

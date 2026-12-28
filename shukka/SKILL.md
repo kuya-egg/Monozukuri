@@ -76,7 +76,9 @@ was not verified, state the limitation explicitly.
 
 ## Boundaries
 
-- Do not deploy or mutate external systems without the user's authorization.
+- Do not deploy, publish, migrate, or change any external system until the user
+  has approved that specific action and target. Approval of the plan or of an
+  earlier release does not carry over.
 - Do not treat a checklist as evidence when the underlying check did not run.
 - Do not add release complexity without a risk or recovery need.
 - Do not call a migration safe without considering partial failure and rollback.
