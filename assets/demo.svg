@@ -8,10 +8,10 @@
 
   <g transform="translate(24,66)">
     <text fill="#c9d1d9" xml:space="preserve"><tspan fill="#7ee787">$</tspan> npx skills add kuya-egg/Monozukuri --skill '*'</text>
-    <text y="34" fill="#c9d1d9" xml:space="preserve"><tspan fill="#58a6ff">&#9671;</tspan>  Found 12 skills</text>
-    <text y="60" fill="#c9d1d9" xml:space="preserve"><tspan fill="#58a6ff">&#9671;</tspan>  Installed 12 skills</text>
+    <text y="34" fill="#c9d1d9" xml:space="preserve"><tspan fill="#58a6ff">&#9671;</tspan>  Found 20 skills</text>
+    <text y="60" fill="#c9d1d9" xml:space="preserve"><tspan fill="#58a6ff">&#9671;</tspan>  Installed 20 skills</text>
     <text y="88"  fill="#8b949e">   monozukuri-core  nemawashi  genchi-genbutsu  kanso  kata</text>
-    <text y="110" fill="#8b949e">   jidoka  poka-yoke  kodawari  andon  kaizen  hansei  shukka</text>
+    <text y="110" fill="#8b949e">   jidoka  poka-yoke  kodawari  andon  kaizen  hansei  shukka  + 8 more</text>
     <text y="150" fill="#c9d1d9" xml:space="preserve"><tspan fill="#3fb950">&#10003;</tspan>  Inspect reality &#183; change small &#183; prove it &#183; leave it maintainable</text>
   </g>
 </svg>

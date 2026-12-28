@@ -37,20 +37,26 @@ The repository also contains focused, independently installable skills:
 | --- | --- |
 | `monozukuri-router` | Classify the task, assess risk, compose the skill sequence and Definition of Done |
 | `monozukuri-blueprint` | Author a greenfield build blueprint in four gated stages |
+| `shokunin` | Working mode: proactive, plain-spoken, proof-first, for a whole conversation |
+| `gengoka` | Turn a brain dump into the field's exact words and a buildable brief |
+| `hikitsugi` | Carry one chat's context into a new session, or pick up earlier work |
 | `nemawashi` | Clarify intent and prepare the design |
 | `genchi-genbutsu` | Inspect the real repository and environment |
 | `kanso` | Choose simple, durable designs |
+| `kyosaku` | Let independent attempts compete, then combine the best |
 | `kata` | Implement small, integrated vertical slices |
 | `jidoka` | Debug failures and find root causes |
 | `poka-yoke` | Prevent mistakes and design meaningful tests |
 | `kodawari` | Review details that carry quality |
+| `ginmi` | Try to break the work; keep only proven findings |
+| `hamon` | Find what a change could break beyond the diff |
 | `andon` | Make health and failure visible |
 | `kaizen` | Improve code incrementally |
 | `hansei` | Learn from failures and completed work |
 | `shukka` | Release, migrate, and hand off responsibly |
 
 The suite is `monozukuri-core` (the umbrella), `monozukuri-router`,
-`monozukuri-blueprint`, and the 11 focused skills above—14 skills in total.
+`monozukuri-blueprint`, `shokunin` (the mode), and the 16 focused skills above—20 skills in total.
 
 ### One command
 
@@ -61,6 +67,41 @@ checkpoints, and hands suitable steps to the host's native subagents (the
 `Agent` tool in Claude Code). The router and blueprint are hidden from the
 Claude Code slash menu (`user-invocable: false`) because the core runs them
 for you; the focused skills stay callable on their own.
+
+### Say it in your own words
+
+You do not need the vocabulary to start. Dump what is in your head, typed or
+dictated, in any order and any language:
+
+```text
+/gengoka I want a cozy game, the sunshine comes in the window and the red carpet
+makes the wall a bit red, and when you pick stuff up there's a little pop
+```
+
+`gengoka` (言語化, "putting into words") says your goal back, matches each idea
+to its real term, teaches you the ones that change the build, and rewrites the
+dump as a brief. The red on the wall is *color bleeding* from *global
+illumination*, the sunshine is a *directional light*, and the pop is *game feel*.
+It ships with starter lexicons for games, web, mobile, motion, DevOps, backend,
+AI, and media. `monozukuri-core` runs it for you when a request needs it.
+
+### Continue in a new chat
+
+```text
+/hikitsugi pack this chat so I can continue in a new one
+/hikitsugi pick up my work on the billing page
+```
+
+`hikitsugi` packs the goal, decisions and who made them, dead ends, and the
+first move into one checked note. In the new session it reads that note, compares
+it with the repository as it is now, and continues.
+
+### Shokunin mode
+
+`/shokunin` turns on a working style for the whole conversation: state the goal,
+move on anything reversible, try forks instead of asking about them, disagree
+when it matters, and show proof in few words. It still stops before anything
+that deletes, publishes, spends, or contacts people. `shokunin off` ends it.
 
 ### Router and interaction modes
 
@@ -116,6 +157,7 @@ The methodology is documented under `monozukuri-core/references/`:
 | `sensei.md` | The sensei interaction mode: guide, teach, review, set up |
 | `orchestration.md` | Roles and coordination guidance for multi-agent hosts |
 | `task-state.md` | Small resumable state record for long, multi-session work |
+| `decision-trail.md` | Auditable log of choices for long or unattended work |
 | `evaluation.md` | Measuring whether the methodology actually helps |
 | `evolution.md` | Applying Hansei and Kaizen to the methodology itself |
 | `schema.md` | The `monozukuri/v1` machine-readable YAML block format |
@@ -159,6 +201,7 @@ npx skills add kuya-egg/Monozukuri --skill '*'
 One focused skill when you need a narrower workflow:
 
 ```bash
+npx skills add kuya-egg/Monozukuri --skill gengoka
 npx skills add kuya-egg/Monozukuri --skill nemawashi
 npx skills add kuya-egg/Monozukuri --skill kodawari
 ```
@@ -193,9 +236,16 @@ The repository is also a self-contained plugin marketplace. From Claude Code:
 /plugin install monozukuri@monozukuri
 ```
 
-This installs all 14 skills at once, namespaced under the `monozukuri` plugin.
+This installs all 20 skills at once, namespaced under the `monozukuri` plugin.
 `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` define it;
 `claude plugin validate .` passes.
+
+To update an installed copy:
+
+```bash
+claude plugin marketplace update monozukuri
+claude plugin update monozukuri@monozukuri
+```
 
 ## Use explicitly
 
@@ -212,7 +262,7 @@ failure handling, and AI-generated complexity.
 
 The suite is `monozukuri`—the Japanese idea of craftsmanship and the art of
 making things. Its umbrella skill is `monozukuri-core` and its task router is
-`monozukuri-router`; the eleven focused skills carry their own vocabulary
+`monozukuri-router`; the sixteen focused skills carry their own vocabulary
 names (`kaizen`, `jidoka`, `poka-yoke`, …).
 
 ## Sources and inspiration
@@ -226,6 +276,10 @@ maintainability, including:
 - [The Japanese Way of Coding](https://kenrickvaz.com/2025/07/30/the-japanese-way-of-coding/)
 - [The Samurai Engineer](https://balaaagi.in/posts/the-samurai-engineer/)
 - [The 56 Laws of Software Engineering: A Japanese Translation](https://zenn.dev/inspector/articles/laws-of-software-engineering-56-ja?locale=en)
+
+`gengoka`, `hikitsugi`, `shokunin`, `kyosaku`, `ginmi`, `hamon`, and the decision
+trail adapt ideas from [pstack](https://github.com/cursor/plugins/tree/main/pstack)
+by Lauren Tan (MIT), rewritten for Monozukuri.
 
 These sources are inspiration, not authority. The skill favors practices that
 can be explained, tested, and adapted to the actual project.
