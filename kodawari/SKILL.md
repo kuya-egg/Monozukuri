@@ -89,7 +89,8 @@ or authoritative evidence.
 
 End with findings ordered by impact, checks performed, missing evidence, and
 the minimum changes needed for confidence. Use `andon` for operational gaps,
-`poka-yoke` for missing prevention, `kaizen` for safe cleanup, or `shukka`
+`poka-yoke` for missing prevention, `ginmi` when the change should be attacked,
+`hamon` when its reach is unclear, `kaizen` for safe cleanup, or `shukka`
 when the reviewed change is a release candidate.
 
 If a referenced skill is not installed, apply its named lens inline instead of

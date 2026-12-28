@@ -19,6 +19,9 @@ about how every team works.
 - multiple people, systems, or teams depend on the outcome; or
 - implementation would otherwise require guessing.
 
+If the user has the idea but not the words for it, run `gengoka` first and
+start from its brief.
+
 Do not use a long interview for a clear, low-risk edit. Ask only questions
 whose answers can change the work.
 

@@ -1,6 +1,6 @@
 # Monozukuri playbooks
 
-A playbook is a *default* composition of the eleven focused skills for a task
+A playbook is a *default* composition of the sixteen focused skills for a task
 type. The router adapts it to the task in front of it; it is not a rigid
 pipeline. A skill can be skipped, repeated, or reordered when the work calls
 for it.
@@ -130,7 +130,8 @@ sequence: [genchi-genbutsu, kanso, kodawari]
 ### greenfield
 
 Use when building a new project or a substantial new subsystem from scratch.
-`nemawashi` frames intent; `monozukuri-blueprint` produces four gated artifacts
+`gengoka` turns the raw idea into the field's words (skip it when the idea is
+already precise); `nemawashi` frames intent; `monozukuri-blueprint` produces four gated artifacts
 — business logic, tech stack, a logic-to-stack map, and a phase plan; then each
 phase from that plan runs its own playbook in order. The `kanso … kaizen` tail
 is the shape of a single phase, not one pass over the whole build. Stop if
@@ -141,8 +142,20 @@ made.
 schema: monozukuri/v1
 type: playbook
 name: greenfield
-sequence: [nemawashi, monozukuri-blueprint, kanso, kata, poka-yoke, kodawari, andon, shukka, hansei, kaizen]
+sequence: [gengoka, nemawashi, monozukuri-blueprint, kanso, kata, poka-yoke, kodawari, andon, shukka, hansei, kaizen]
 ```
+
+## Situational skills
+
+These join any playbook when their condition holds, and stay out otherwise.
+
+| Skill | Joins when | Position |
+| --- | --- | --- |
+| `gengoka` | the request is a raw dump or lacks field terms | before `nemawashi` |
+| `hikitsugi` | work arrives from, or must move to, another session | first, or last |
+| `kyosaku` | risk is high, or the shape is hard to reverse, and good answers could differ widely | with or after `kanso` |
+| `hamon` | shared code, schemas, contracts, or dependency versions change | after `kata`, before `kodawari` |
+| `ginmi` | risk is high or critical, or the design is contested | after `kodawari`, before `shukka` |
 
 ## Modifiers
 

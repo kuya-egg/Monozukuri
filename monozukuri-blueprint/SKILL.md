@@ -26,7 +26,8 @@ phase can then be built under its own playbook.
 ## Prerequisite
 
 `nemawashi` has run, or its output already exists. Blueprint consumes the
-framed intent, users, and constraints; it does not re-ask them.
+framed intent, users, and constraints; it does not re-ask them. If `gengoka`
+ran, use its terms throughout the four artifacts.
 
 ## The gate
 

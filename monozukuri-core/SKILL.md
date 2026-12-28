@@ -1,6 +1,6 @@
 ---
 name: monozukuri-core
-description: "The one Monozukuri command: routes the task, runs the greenfield blueprint when needed, drives the focused skills smallest-first through checkpoints, and delegates to the host's native subagents where it pays off — inspect reality, change small, verify with evidence, leave software maintainable. Use for greenfield builds, features, refactors, debugging, reviews, migrations, tests, and releases. Skip trivial edits and throwaway scripts."
+description: "The one Monozukuri command: turns a rough idea into the field's own words, routes the task, runs the greenfield blueprint when needed, drives the focused skills smallest-first through checkpoints, and delegates to the host's native subagents where it pays off — inspect reality, change small, verify with evidence, leave software maintainable. Use for greenfield builds, features, refactors, debugging, reviews, migrations, tests, and releases. Skip trivial edits and throwaway scripts."
 ---
 
 # Monozukuri
@@ -21,28 +21,39 @@ This skill is the only one the user needs to invoke. When it runs, it drives
 the whole suite itself — the user never has to call the router, the
 blueprint, or a focused skill by name.
 
-1. **Route.** Run `monozukuri-router` (invoke it if installed, otherwise apply
+1. **Find the words.** When the request is a raw dump, or describes a look or
+   behavior without naming it, run `gengoka` first and route the brief it
+   produces. Skip this when the request is already precise.
+2. **Route.** Run `monozukuri-router` (invoke it if installed, otherwise apply
    its procedure inline from `references/`). It fixes mode, task type, risk,
    the skill sequence, execution mode per step, checkpoints, and the
    Definition of Done. For a low-risk task it returns the fast-path; take it
    and stop inflating.
-2. **Blueprint if greenfield.** When the router classifies the task as
+3. **Blueprint if greenfield.** When the router classifies the task as
    `greenfield`, run `monozukuri-blueprint` next and honor its approval gates.
-3. **Execute the sequence.** Work the checkpoints smallest first
+4. **Execute the sequence.** Work the checkpoints smallest first
    (`references/checkpoints.md`). For each step, invoke the named focused
    skill through the host's skill mechanism, or apply its lens inline if it is
    not installed.
-4. **Delegate through the native harness.** Steps the router marked
+5. **Delegate through the native harness.** Steps the router marked
    `[subagent: role]` go to the host's own subagent tool, briefed with the
    dispatch contract and gated by the review loop in
    `references/orchestration.md`. Never hand-roll an agent runner; if the host
    has no subagent tool, work the role inline.
-5. **Prove and close.** Integrate, verify against the Definition of Done,
-   report the evidence ledger, then run `hansei` / bounded `kaizen`.
+6. **Prove and close.** Integrate, verify against the Definition of Done,
+   report the evidence ledger, then run `hansei` / bounded `kaizen`. When work
+   must continue in another chat, pack it with `hikitsugi`.
+
+When the user asks to continue earlier work, run `hikitsugi` to pick it up
+before step 1.
 
 The other skills stay installable and callable on their own for anyone who
 wants one practice in isolation; through this skill they are steps, not
 separate commands.
+
+`shokunin` is the one exception: a working mode the user turns on for a whole
+conversation. It changes how the agent behaves between and during tasks, and it
+sends each consequential task through this skill.
 
 ## Four commitments
 
@@ -133,6 +144,12 @@ success.
 - **Hansei** — reflect without blame and turn lessons into durable guardrails.
 - **Shukka** — release responsibly with compatibility, ownership, rollback,
   and recovery evidence.
+- **Gengoka** — find the exact words for what the creator can only describe.
+- **Kyosaku** — let independent attempts compete before one shape is locked in.
+- **Ginmi** — try to break the work; count only what a run proves.
+- **Hamon** — follow a change's ripples beyond the diff.
+- **Hikitsugi** — hand context over so the next session starts where this ended.
+- **Shokunin** — take responsibility for the work without needing to be watched.
 
 ## Layer architecture
 
@@ -142,21 +159,25 @@ Monozukuri is five layers. Each has one job and one home:
 | --- | --- | --- |
 | Constitution | `references/constitution.md` | Non-negotiable principles and risk tiers |
 | Router | `monozukuri-router/SKILL.md` | Classify the task, assess risk, choose execute or sensei mode, compose the playbook and Definition of Done |
-| Playbooks | `references/playbooks.md` | Ordered compositions of the eleven focused skills plus modifiers; `greenfield` composes `monozukuri-blueprint` before phase work |
-| Skills | the eleven focused skill directories | The actual engineering practice, including `monozukuri-blueprint` for greenfield planning |
-| References | `references/` | Supporting detail: evidence, change budget, checkpoints, keep-why, sensei, orchestration, task-state, evaluation, evolution, schema, and `references/templates/` |
+| Playbooks | `references/playbooks.md` | Ordered compositions of the sixteen focused skills plus modifiers; `greenfield` composes `monozukuri-blueprint` before phase work |
+| Skills | the sixteen focused skill directories | The actual engineering practice, including `monozukuri-blueprint` for greenfield planning |
+| Mode | `shokunin/SKILL.md` | Optional session-long working style, turned on by the user |
+| References | `references/` | Supporting detail: evidence, change budget, checkpoints, keep-why, sensei, orchestration, task-state, decision-trail, evaluation, evolution, schema, and `references/templates/` |
 
 ```text
                      MONOZUKURI
               engineering philosophy
              ┌──────────┴──────────┐
-    11 focused skills           Core rules
+    16 focused skills           Core rules
        (primitives)             (references/)
              │            constitution, playbooks, DoD,
    nemawashi · genchi ·    evidence, change-budget, keep-why,
    kanso · kata · jidoka   sensei, orchestration, task-state,
    poka-yoke · kodawari    checkpoints, evaluation, evolution, schema
    andon · shukka
+   gengoka · kyosaku
+   ginmi · hamon
+   hikitsugi
    hansei → kaizen
              └──────────┬──────────┘
                         ↓
@@ -169,7 +190,7 @@ Monozukuri is five layers. Each has one job and one home:
          PLAYBOOK                 │
              └──────────┬─────────┘
                         ↓
-           11 focused Monozukuri skills
+           16 focused Monozukuri skills
                         ↓
                verify + evidence
                         ↓
@@ -200,7 +221,7 @@ before a real requirement proves it is needed.
 
 ## Focused skills and safe routing
 
-Step 1 of the entry point runs `monozukuri-router`: it classifies the task,
+Step 2 of the entry point runs `monozukuri-router`: it classifies the task,
 assesses risk, chooses execute or sensei mode, and composes the skill sequence
 and Definition of Done. When `monozukuri-router` is unavailable, apply its
 procedure inline from `references/` (`constitution.md`, `playbooks.md`,
@@ -211,6 +232,11 @@ quick map when one concern dominates:
 
 | Situation | Skill | Follow-up |
 | --- | --- | --- |
+| Raw idea dump, or "what is it called when…" | `gengoka` | `nemawashi`, `monozukuri-blueprint` |
+| Continue in a new chat, or pick up old work | `hikitsugi` | `monozukuri-router` |
+| Several good shapes, costly to choose wrong | `kyosaku` | `kata`, `ginmi` |
+| High-risk work that must survive attack | `ginmi` | `jidoka`, `poka-yoke` |
+| "What could this break?" | `hamon` | `poka-yoke`, `shukka` |
 | Ambiguous idea or consequential change | `nemawashi` | `genchi-genbutsu`, `kanso` |
 | Greenfield or unfamiliar system | `genchi-genbutsu` | `nemawashi`, `kanso` |
 | Architecture or scope decision | `kanso` | `nemawashi`, `kodawari` |
@@ -255,7 +281,8 @@ non-negotiable principles and risk tiers behind these guardrails are in
 `monozukuri-blueprint`). For the blueprint gate protocol see
 `references/blueprint.md`. For roles, when to delegate to a fresh subagent, the
 dispatch contract, and the review gate see `references/orchestration.md`; for
-resuming multi-session or worktree work see `references/task-state.md`; for
+resuming multi-session or worktree work see `references/task-state.md`; for an
+auditable log of long or unattended work see `references/decision-trail.md`; for
 guide, teach, review, and setup modes see `references/sensei.md`.
 
 ## Evidence and completion
@@ -269,7 +296,7 @@ section of `references/evidence-and-completion.md`.
 
 Exception: when the user asks (directly, or via Sensei setup), you may create a
 `.monozukuri/` directory for project-specific engineering memory (`project.md`,
-`architecture.md`, `decisions/`, `specifications/`, `verification/`, `state/`,
+`architecture.md`, `glossary.md`, `decisions/`, `specifications/`, `verification/`, `state/`,
 `blueprint/`, `incidents/`, `reflections/`). Do not create it unprompted.
 
 Adjacent Kaizen is allowed only when it is directly related, low risk,

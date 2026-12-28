@@ -1,6 +1,6 @@
 # Monozukuri constitution
 
-These principles are non-negotiable. The eleven focused skills implement them,
+These principles are non-negotiable. The focused skills implement them,
 the router sequences the skills that apply, and the definition of done enforces
 that the required ones were honored. A task may adjust how a principle is met;
 it may not opt out of one.

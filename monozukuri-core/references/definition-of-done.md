@@ -152,3 +152,6 @@ when the task's risk tier is at or above each item's `min_risk`.
 - `performance` adds:
   - baseline captured before the change (discover, min_risk: medium)
   - benchmark shows the intended improvement (prove, min_risk: medium)
+  - the number is explained: what limits it is named, errors and skipped work
+    are ruled out, and the gap exceeds run-to-run variation (prove,
+    min_risk: medium)

@@ -26,38 +26,43 @@ header, and hands off to the composed sequence.
 
 ## Procedure
 
-1. **Choose interaction mode.** `execute` (default) or `sensei`. Route to
+1. **Check the words.** If the request is a raw dump, or names no field terms
+   for what it describes, run `gengoka` and classify the brief it returns. If
+   the request continues earlier work, run `hikitsugi` to pick it up first.
+2. **Choose interaction mode.** `execute` (default) or `sensei`. Route to
    `sensei` when the user asks to be guided / taught / reviewed / set up.
    Incident or "production is down" language forces `execute`. Detail in
    `monozukuri-core/references/sensei.md`.
-2. **Classify the task.** Pick one type: `feature`, `bugfix`, `refactor`,
+3. **Classify the task.** Pick one type: `feature`, `bugfix`, `refactor`,
    `incident`, `migration`, `release`, `investigation`, `docs`, `greenfield`
    (a new project, or a new standalone subsystem, built from scratch). Set
    context flags: `security`, `performance`, `production`, `data`, `auth`.
-3. **Assess risk.** Tier `low|medium|high|critical` per
+4. **Assess risk.** Tier `low|medium|high|critical` per
    `monozukuri-core/references/constitution.md`. When signals disagree, take
    the higher tier.
-4. **Low-risk fast-path.** If the tier is `low` and no modifier applies
+5. **Low-risk fast-path.** If the tier is `low` and no modifier applies
    (documentation work is nearly always this): emit
    `fast-path: apply genchi-genbutsu + kanso + kodawari inline` and stop. Never
    inflate a small task.
-5. **Compose.** Look up the playbook in
+6. **Compose.** Look up the playbook in
    `monozukuri-core/references/playbooks.md`; apply the `security` /
    `performance` modifiers matching the context flags; scale verification
-   depth by risk tier. For `greenfield`, the sequence begins `nemawashi →
-   monozukuri-blueprint`; the four blueprint stages are gated on user
-   approval, and phases execute one at a time after stage 4.
-6. **Decide execution mode per step.** Default every step to inline. Mark a
+   depth by risk tier. For `greenfield`, the sequence begins `gengoka →
+   nemawashi → monozukuri-blueprint`; the four blueprint stages are gated on user
+   approval, and phases execute one at a time after stage 4. Add a situational
+   skill only when its condition holds (see "Situational skills" in the
+   playbooks reference).
+7. **Decide execution mode per step.** Default every step to inline. Mark a
    step for delegation only when it matches a row in the inline-vs-delegated
    table in `monozukuri-core/references/orchestration.md` — an independent
    investigation, an independently verifiable implementation step, parallel
    disjoint work, or independent review on high/critical risk. Never delegate
    integration or the final call.
-7. **Plan checkpoints.** When the work splits into more than one unit, size
+8. **Plan checkpoints.** When the work splits into more than one unit, size
    each unit and order them smallest first within dependency order, each
    ending at a verified checkpoint, per
    `monozukuri-core/references/checkpoints.md`. Skip for single-unit work.
-8. **Emit the plan header** (see Output).
+9. **Emit the plan header** (see Output).
 
 ## Output
 
@@ -95,7 +100,7 @@ Task: build a new invoicing service from scratch
 Mode: execute
 Context: greenfield      Risk: high → architecture-approval gate
 Monozukuri sequence:
-  nemawashi → monozukuri-blueprint (4 gated stages)
+  gengoka → nemawashi → monozukuri-blueprint (4 gated stages)
   → per phase: kanso → kata → poka-yoke → kodawari → andon → shukka → hansei
 DoD: 8 items (greenfield, high) — see monozukuri-core/references/definition-of-done.md
 ```

@@ -43,6 +43,7 @@ smallest useful user or system outcome and the constraints that make it real.
 Compare two or three materially different shapes only when the choice matters.
 For each, name concepts added, operational cost, failure modes, migration cost,
 and reversibility. Do not create a catalogue of theoretical architectures.
+When the options cannot be judged on paper, build them with `kyosaku`.
 
 ### 3. Apply the simplicity tests
 
