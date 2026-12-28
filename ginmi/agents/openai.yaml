@@ -1,0 +1,8 @@
+interface:
+  display_name: "Ginmi — Try to Break It"
+  short_description: "Adversarial review with proven findings only"
+  brand_color: "#1F2937"
+  default_prompt: "Use $ginmi to try to break this change and report only problems you reproduced."
+
+policy:
+  allow_implicit_invocation: false

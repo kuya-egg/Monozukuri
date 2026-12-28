@@ -1,0 +1,8 @@
+interface:
+  display_name: "Hamon — Follow the Ripples"
+  short_description: "Find what a change breaks elsewhere"
+  brand_color: "#1F2937"
+  default_prompt: "Use $hamon to find what this change could break outside the diff and prove the one fact that makes it safe."
+
+policy:
+  allow_implicit_invocation: false

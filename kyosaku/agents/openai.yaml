@@ -1,0 +1,8 @@
+interface:
+  display_name: "Kyosaku — Competing Attempts"
+  short_description: "Compare independent attempts, keep the best"
+  brand_color: "#1F2937"
+  default_prompt: "Use $kyosaku to make independent attempts at this, judge them against criteria fixed in advance, and combine the best into one verified result."
+
+policy:
+  allow_implicit_invocation: false
