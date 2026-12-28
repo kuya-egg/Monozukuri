@@ -55,6 +55,10 @@ List plausible causes and run the cheapest experiment that can eliminate one.
 Change one relevant variable at a time. Stop using a hypothesis when evidence
 contradicts it.
 
+When two fixes have failed the same check, stop writing fixes. Write down the
+belief they shared, and make one observation that would come out differently if
+that belief were false.
+
 ### 5. Find the contributing cause
 
 Ask why the failure occurred and why existing tests, types, constraints,

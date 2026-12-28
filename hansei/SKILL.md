@@ -55,6 +55,15 @@ Prefer a small number of specific actions that change the system: a regression
 test, invariant, validation rule, alert, runbook, decision record, ownership
 boundary, or workflow improvement. Assign a clear completion condition.
 
+For a mistake that keeps coming back, fix it at the highest level that works:
+
+1. change the structure so the mistake has nowhere to happen;
+2. make it fail to compile, or fail a check whose message names the fix;
+3. catch it with a test of the behavior; and
+4. write it down, only when it is a judgment no check can make.
+
+Show that a new check fails on the past mistake before relying on it.
+
 ### 5. Verify the lesson
 
 Confirm that each important action would have prevented, detected, explained,
