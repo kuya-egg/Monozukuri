@@ -1,0 +1,8 @@
+interface:
+  display_name: "Shokunin — Craftsman Mode"
+  short_description: "A proactive, plain-spoken, proof-first working mode"
+  brand_color: "#1F2937"
+  default_prompt: "Use $shokunin for the rest of this conversation: state the goal, move on what is reversible, give your real judgment, and show proof."
+
+policy:
+  allow_implicit_invocation: false
