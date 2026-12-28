@@ -1,0 +1,8 @@
+interface:
+  display_name: "Gengoka — Find the Words"
+  short_description: "Turn a brain dump into the field's exact words"
+  brand_color: "#1F2937"
+  default_prompt: "Use $gengoka to say my idea back to me, find the exact terms for everything I described, teach me the words, and rewrite it as a brief."
+
+policy:
+  allow_implicit_invocation: true
