@@ -1,0 +1,8 @@
+interface:
+  display_name: "Hikitsugi — Carry the Context"
+  short_description: "Move a chat's context into a new session"
+  brand_color: "#1F2937"
+  default_prompt: "Use $hikitsugi to pack this session into a verified handoff note I can continue from in a new chat."
+
+policy:
+  allow_implicit_invocation: false

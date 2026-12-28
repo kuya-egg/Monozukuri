@@ -25,6 +25,10 @@ phases:
 evidence: .monozukuri/verification/<task>.md
 ```
 
+The state file records position. To move the reasoning, decisions, and dead
+ends of a conversation into a new session, pack a handoff note with `hikitsugi`
+and link the two.
+
 ## Resuming
 
 1. Read the state file for the task.
